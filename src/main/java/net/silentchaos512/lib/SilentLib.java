@@ -2,6 +2,7 @@ package net.silentchaos512.lib;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.serialization.JsonOps;
+import com.mojang.serialization.MapCodec;
 import com.mojang.logging.LogUtils;
 import io.netty.buffer.Unpooled;
 import net.minecraft.commands.CommandSourceStack;
@@ -23,7 +24,7 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.ShapedRecipePattern;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
+import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.ModList;
@@ -54,7 +55,7 @@ public final class SilentLib {
 
     static final DeferredRegister<DataComponentType<?>> DATA_COMPONENT_TYPES_REGISTRAR =
             DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, MOD_ID);
-    static final DeferredRegister<PlacementModifierType<?>> PLACEMENT_MODIFIER_TYPE_REGISTRAR =
+    static final DeferredRegister<MapCodec<? extends PlacementModifier>> PLACEMENT_MODIFIER_TYPE_REGISTRAR =
             DeferredRegister.create(Registries.PLACEMENT_MODIFIER_TYPE, MOD_ID);
     static final DeferredRegister<Consumer<GameTestHelper>> GAME_TEST_FUNCTIONS =
             DeferredRegister.create(Registries.TEST_FUNCTION, MOD_ID);
@@ -67,9 +68,9 @@ public final class SilentLib {
                     .build()
     );
 
-    public static final DeferredHolder<PlacementModifierType<?>, PlacementModifierType<DimensionFilterPlacement>> DIMENSION_FILTER_PLACEMENT = PLACEMENT_MODIFIER_TYPE_REGISTRAR.register(
+    public static final DeferredHolder<MapCodec<? extends PlacementModifier>, MapCodec<DimensionFilterPlacement>> DIMENSION_FILTER_PLACEMENT = PLACEMENT_MODIFIER_TYPE_REGISTRAR.register(
             "dimension_filter",
-            () -> () -> DimensionFilterPlacement.CODEC
+            () -> DimensionFilterPlacement.CODEC
     );
 
     private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> INGREDIENT_WITH_COUNT_CODEC_TEST = GAME_TEST_FUNCTIONS.register(
@@ -103,12 +104,12 @@ public final class SilentLib {
         var testData = new TestData<>(environment, Identifier.withDefaultNamespace("empty"), 20, 1, true, Rotation.NONE);
         event.registerTest(
                 getId("ingredient_with_count_codec"),
-                data -> new FunctionGameTestInstance(INGREDIENT_WITH_COUNT_CODEC_TEST.getKey(), data),
+                data -> new FunctionGameTestInstance(INGREDIENT_WITH_COUNT_CODEC_TEST.key(), data),
                 testData
         );
         event.registerTest(
                 getId("recipe_codec"),
-                data -> new FunctionGameTestInstance(RECIPE_CODEC_TEST.getKey(), data),
+                data -> new FunctionGameTestInstance(RECIPE_CODEC_TEST.key(), data),
                 testData
         );
     }

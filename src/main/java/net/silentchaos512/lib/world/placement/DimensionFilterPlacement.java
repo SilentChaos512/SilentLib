@@ -11,14 +11,12 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.placement.PlacementContext;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
-import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
-import net.silentchaos512.lib.SilentLib;
 
 import java.util.Collection;
+import java.util.function.Consumer;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
-public class DimensionFilterPlacement extends PlacementModifier {
+public class DimensionFilterPlacement implements PlacementModifier {
     public static final MapCodec<DimensionFilterPlacement> CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(
                     Codec.BOOL.fieldOf("is_whitelist").forGetter(f -> f.isWhitelist),
@@ -42,15 +40,14 @@ public class DimensionFilterPlacement extends PlacementModifier {
     }
 
     @Override
-    public Stream<BlockPos> getPositions(PlacementContext helper, RandomSource rand, BlockPos pos) {
-        if (this.levels.contains(helper.getLevel().getLevel().dimension()) == this.isWhitelist) {
-            return Stream.of(pos);
+    public void modify(PlacementContext context, RandomSource random, BlockPos origin, Consumer<BlockPos> output) {
+        if (this.levels.contains(context.getLevel().getLevel().dimension()) == this.isWhitelist) {
+            output.accept(origin);
         }
-        return Stream.empty();
     }
 
     @Override
-    public PlacementModifierType<DimensionFilterPlacement> type() {
-        return SilentLib.DIMENSION_FILTER_PLACEMENT.get();
+    public MapCodec<DimensionFilterPlacement> codec() {
+        return CODEC;
     }
 }

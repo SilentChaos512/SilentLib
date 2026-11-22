@@ -114,7 +114,7 @@ public abstract class ExtendedShapedRecipeBuilder<R extends CraftingRecipe> impl
         Advancement.Builder advancementBuilder = null;
         if (!this.criteria.isEmpty()) {
             advancementBuilder = output.advancement()
-                    .addCriterion("has_the_recipe", RecipeUnlockedTrigger.unlocked(id))
+                    .addCriterion("has_the_recipe", RecipeUnlockedTrigger.unlocked(output.lookup(Registries.RECIPE).getOrThrow(id)))
                     .rewards(AdvancementRewards.Builder.recipe(id))
                     .requirements(AdvancementRequirements.Strategy.OR);
             this.criteria.forEach(advancementBuilder::addCriterion);

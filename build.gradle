@@ -4,7 +4,7 @@ plugins {
     id 'idea'
     id 'maven-publish'
     id 'com.gradleup.shadow' version '9.6.1'
-    id 'net.neoforged.gradle.userdev' version '7.1.38'
+    id 'net.neoforged.gradle.userdev' version '7.1.39'
 }
 
 tasks.named('wrapper', Wrapper).configure {
@@ -62,7 +62,7 @@ tasks.shadowJar {
     exclude 'net/silentchaos512/lib/dev/**'
     exclude 'data/silentlib/recipe/dev_smoke_*.json'
     exclude 'data/silentlib/loot_table/dev_smoke_*.json'
-    exclude 'data/silentlib/worldgen/configured_feature/dev_smoke_*.json'
+    exclude 'data/silentlib/worldgen/feature/dev_smoke_*.json'
     exclude 'data/silentlib/worldgen/placed_feature/dev_smoke_*.json'
     dependencies {
         include dependency("com.scrtwpns:mixbox")
@@ -73,7 +73,7 @@ tasks.named('jar') {
     exclude 'net/silentchaos512/lib/dev/**'
     exclude 'data/silentlib/recipe/dev_smoke_*.json'
     exclude 'data/silentlib/loot_table/dev_smoke_*.json'
-    exclude 'data/silentlib/worldgen/configured_feature/dev_smoke_*.json'
+    exclude 'data/silentlib/worldgen/feature/dev_smoke_*.json'
     exclude 'data/silentlib/worldgen/placed_feature/dev_smoke_*.json'
 }
 assemble.dependsOn shadowJar

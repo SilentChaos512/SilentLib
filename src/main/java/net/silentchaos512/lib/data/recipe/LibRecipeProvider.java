@@ -2,11 +2,12 @@ package net.silentchaos512.lib.data.recipe;
 
 import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.advancements.triggers.ImpossibleTrigger;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.core.HolderGetter;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.MultiRegistryBootstrap;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
@@ -18,7 +19,6 @@ import net.minecraft.world.level.ItemLike;
 import net.silentchaos512.lib.util.NameUtils;
 
 import javax.annotation.Nullable;
-import java.util.concurrent.CompletableFuture;
 import java.util.function.BiFunction;
 import java.util.function.Supplier;
 
@@ -27,29 +27,26 @@ public abstract class LibRecipeProvider extends RecipeProvider {
     private final String modId;
     protected final HolderGetter<Item> items;
 
-    public static <T extends RecipeProvider> RecipeProvider.Runner createRunner(
-            PackOutput packOutput,
-            CompletableFuture<HolderLookup.Provider> registryLookup,
-            String name,
-            BiFunction<HolderLookup.Provider, RecipeOutput, T> constructor
+    /**
+     * Recipes are a reloadable datapack registry as of 26.3, so recipe providers are no longer standalone data
+     * providers. Register the provider during {@code GatherDataRegistryEntriesEvent}, for example:
+     * <pre>{@code event.recipe(MyRecipeProvider::new);}</pre>
+     * or pass the result of this method to {@code DatapackRegistryGatherer#add(MultiRegistryBootstrap)}.
+     *
+     * @param constructor Creates the provider from the recipe and advancement bootstrap contexts
+     * @return A bootstrap that runs the provider
+     * @since 13.0.0
+     */
+    public static MultiRegistryBootstrap createBootstrap(
+            BiFunction<BootstrapContext<Recipe<?>>, BootstrapContext<Advancement>, ? extends RecipeProvider> constructor
     ) {
-        return new RecipeProvider.Runner(packOutput, registryLookup) {
-            @Override
-            protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
-                return constructor.apply(registries, output);
-            }
-
-            @Override
-            public String getName() {
-                return name;
-            }
-        };
+        return RecipeProvider.asBootstrap(constructor);
     }
 
-    public LibRecipeProvider(HolderLookup.Provider registries, RecipeOutput recipeOutput, String modId) {
-        super(registries, recipeOutput);
+    public LibRecipeProvider(BootstrapContext<Recipe<?>> recipeOutput, BootstrapContext<Advancement> advancementOutput, String modId) {
+        super(recipeOutput, advancementOutput, modId);
         this.modId = modId;
-        this.items = registries.lookupOrThrow(Registries.ITEM);
+        this.items = recipeOutput.lookup(Registries.ITEM);
     }
 
     @Override

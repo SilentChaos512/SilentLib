@@ -1,5 +1,18 @@
 # Changelog
 
+## [26.3-13.0.0] - Unreleased
+### Changed
+- Ported to Minecraft 26.3 and NeoForge 26.3
+- **Breaking:** `LibRecipeProvider` now takes the recipe and advancement `BootstrapContext`s (recipes are a reloadable
+  datapack registry in 26.3). `createRunner` is removed; register providers in `GatherDataRegistryEntriesEvent` with
+  `event.recipe(...)` or `LibRecipeProvider.createBootstrap(...)`.
+- **Breaking:** `LibWorldGenProvider` now takes only a mod ID. Call `gather(event)` from
+  `GatherDataRegistryEntriesEvent` in place of `createRunner()`. `ConfiguredFeature` usages are replaced by `Feature`
+  (`registerConfiguredFeatures` -> `registerFeatures`, `configuredFeatureKey` -> `featureKey`).
+- `DimensionFilterPlacement` updated for the new `PlacementModifier` interface; its registry entry is now the
+  `MapCodec` itself.
+- `InputUtils` now delegates to vanilla's modifier key checks (GLFW was replaced by SDL).
+
 ## [26.2-12.0.0] - 2026-10-18
 ### Changed
 - Ported to Minecraft 26.2 and NeoForge 26.2 (Acidglow) [#48]

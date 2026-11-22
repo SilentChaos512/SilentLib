@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:replace_single_block",
+  "targets": [
+    {
+      "state": "minecraft:diamond_block",
+      "target": {
+        "predicate_type": "minecraft:block_match",
+        "block": "minecraft:stone"
+      }
+    }
+  ]
+}

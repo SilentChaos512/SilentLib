@@ -2,7 +2,6 @@ package net.silentchaos512.lib.util;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Vec3i;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -94,7 +93,7 @@ public class TeleportUtils {
 
     private static void fixOrientation(Entity entity, double newX, double newY, double newZ, Direction facing) {
         if (facing != Direction.DOWN && facing != Direction.UP) {
-            facePosition(entity, newX, newY, newZ, new BlockPos(new Vec3i((int) newX, (int) newY, (int) newZ)).relative(facing, 4));
+            facePosition(entity, newX, newY, newZ, new BlockPos((int) newX, (int) newY, (int) newZ).relative(facing, 4));
         }
     }
 }
