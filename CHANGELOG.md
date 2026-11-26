@@ -1,8 +1,8 @@
 # Changelog
 
-## [26.3-13.0.0] - Unreleased
-### Changed
+## [26.3-13.0.0] - 2026-11-26
 - Ported to Minecraft 26.3 and NeoForge 26.3
+### Changed
 - **Breaking:** `LibRecipeProvider` now takes the recipe and advancement `BootstrapContext`s (recipes are a reloadable
   datapack registry in 26.3). `createRunner` is removed; register providers in `GatherDataRegistryEntriesEvent` with
   `event.recipe(...)` or `LibRecipeProvider.createBootstrap(...)`.
