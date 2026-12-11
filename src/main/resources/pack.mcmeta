@@ -2,6 +2,6 @@
     "pack": {
         "description": "Silent Lib",
         "min_format": 97,
-        "max_format": 121
+        "max_format": 129
     }
 }

@@ -6,7 +6,11 @@ import net.minecraft.world.item.ItemStack;
 
 public class SlotOutputOnly extends Slot {
     public SlotOutputOnly(Container inventoryIn, int index, int xPosition, int yPosition) {
-        super(inventoryIn, index, xPosition, yPosition);
+        this(inventoryIn, index, xPosition, yPosition, Slot.Section.RESULT);
+    }
+
+    public SlotOutputOnly(Container inventoryIn, int index, int xPosition, int yPosition, Slot.Section section) {
+        super(inventoryIn, index, xPosition, yPosition, section);
     }
 
     @Override

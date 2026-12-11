@@ -47,13 +47,13 @@ public class DisplayNBTScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         assert minecraft != null;
-        this.displayList.extractRenderState(graphics, mouseX, mouseY, a);
+        this.displayList.extractRenderState(graphics);
         String titleStr = this.header.getString();
         int scaledWidth = minecraft.getWindow().getGuiScaledWidth();
         TextRenderUtils.renderScaled(graphics, font, Component.literal(titleStr).getVisualOrderText(), (scaledWidth - font.width(titleStr)) / 2, 2, 1f, 0xFFFFFF, true);
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+        super.extractRenderState(graphics);
     }
 
     private static List<String> formatNbt(CompoundTag nbt, int depth) {

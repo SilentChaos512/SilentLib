@@ -31,12 +31,12 @@ public final class InventoryUtils {
         // Backpack
         for (int y = 0; y < 3; ++y) {
             for (int x = 0; x < 9; ++x) {
-                list.add(new Slot(playerInventory, x + y * 9 + 9, startX + x * 18, startY + y * 18));
+                list.add(new Slot(playerInventory, x + y * 9 + 9, startX + x * 18, startY + y * 18, Slot.Section.INVENTORY));
             }
         }
         // Hotbar
         for (int x = 0; x < 9; ++x) {
-            list.add(new Slot(playerInventory, x, 8 + x * 18, startY + 58));
+            list.add(new Slot(playerInventory, x, 8 + x * 18, startY + 58, Slot.Section.HOTBAR));
         }
         return list;
     }
