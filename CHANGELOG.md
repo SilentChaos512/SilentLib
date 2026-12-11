@@ -1,5 +1,18 @@
 # Changelog
 
+## [26.4-14.0.0] - Unreleased
+- Ported to Minecraft 26.4 and NeoForge 26.4
+### Added
+- `DataResourceManager`, a reload listener which loads and decodes JSON files from a data pack folder (moved from
+  Silent Gear, so Power Scale and Treasure Bags can share it). Also adds `DataResourcesPayload` for syncing values to
+  clients and `DataResourceException`.
+### Changed
+- `InventoryUtils.createPlayerSlots` now tags slots with `Slot.Section.INVENTORY` / `Slot.Section.HOTBAR`.
+- `SlotOutputOnly` defaults to `Slot.Section.RESULT`; a new constructor accepts a custom `Slot.Section`.
+- `DimensionFilterPlacement` implements the new `PlacementModifier#modifyXzDomain` (domain unchanged).
+### Fixed
+- `DisplayNBTScreen` entries are drawn at their row position instead of the mouse position.
+
 ## [26.3-13.0.0] - 2026-11-26
 - Ported to Minecraft 26.3 and NeoForge 26.3
 ### Changed
