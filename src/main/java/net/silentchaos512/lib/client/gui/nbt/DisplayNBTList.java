@@ -31,7 +31,7 @@ public class DisplayNBTList extends ObjectSelectionList<DisplayNBTList.Entry> {
 
         @Override
         public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
-            TextRenderUtils.renderScaled(graphics, this.mc.font, Component.literal(this.text).getVisualOrderText(), this.getContentX(), this.getContentY(), 1.0f, 0xFFFFFF, true);
+            TextRenderUtils.renderScaled(graphics, this.mc.font, Component.literal(this.text).getVisualOrderText(), this.getContentX(), this.getContentY(), 1.0f, 0xFFFFFFFF, true);
         }
 
         @Override

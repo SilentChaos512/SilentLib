@@ -7,6 +7,8 @@
   Silent Gear, so Power Scale and Treasure Bags can share it). Also adds `DataResourcesPayload` for syncing values to
   clients and `DataResourceException`.
 ### Changed
+- **Breaking:** `WorldUtils.getTileEntities`, `getTileEntitiesInArea` and `getTileEntitiesInSphere` are renamed to
+  `getBlockEntities`, `getBlockEntitiesInArea` and `getBlockEntitiesInSphere` to match current Minecraft names.
 - `InventoryUtils.createPlayerSlots` now tags slots with `Slot.Section.INVENTORY` / `Slot.Section.HOTBAR`.
 - `SlotOutputOnly` defaults to `Slot.Section.RESULT`; a new constructor accepts a custom `Slot.Section`.
 - `DimensionFilterPlacement` implements the new `PlacementModifier#modifyXzDomain` (domain unchanged).
@@ -17,6 +19,15 @@
   so `modId` is ignored. Use the new two-argument constructor.
 ### Fixed
 - `DisplayNBTScreen` entries are drawn at their row position instead of the mouse position.
+- `DisplayNBTScreen` and `DebugRenderOverlay` text was invisible (white with zero alpha).
+- `WorldUtils.getBlockEntitiesInSphere` returned the center block entity for every position.
+- `AttributeHelper` never found the entity's attribute, did not re-add a changed modifier, and threw when the same
+  modifier was applied twice.
+- `ExtendedShapedRecipeBuilder.Basic(items, category, result, count, Factory)` ignored `count`.
+- `EnumUtils.cycle` threw a `NullPointerException` for enum constants with bodies.
+- `InventoryUtils.createPlayerSlots` placed the hotbar at x=8 instead of `startX`.
+- `/sl_tp` teleported players twice.
+- `DataResourceManager.getKey` returned the wrong key when two files decoded to equal values.
 
 ## [26.3-13.0.0] - 2026-11-26
 - Ported to Minecraft 26.3 and NeoForge 26.3

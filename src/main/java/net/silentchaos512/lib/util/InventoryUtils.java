@@ -36,7 +36,7 @@ public final class InventoryUtils {
         }
         // Hotbar
         for (int x = 0; x < 9; ++x) {
-            list.add(new Slot(playerInventory, x, 8 + x * 18, startY + 58, Slot.Section.HOTBAR));
+            list.add(new Slot(playerInventory, x, startX + x * 18, startY + 58, Slot.Section.HOTBAR));
         }
         return list;
     }

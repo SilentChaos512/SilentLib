@@ -41,6 +41,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.IdentityHashMap;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -428,7 +429,8 @@ public class DataResourceManager<T> extends ContextAwareReloadListener implement
 
         static <T> Snapshot<T> of(Map<Identifier, T> byKey, Map<Identifier, String> packNameByKey) {
             Map<Identifier, T> keys = new LinkedHashMap<>(byKey);
-            Map<T, Identifier> values = new LinkedHashMap<>();
+            // By identity, like vanilla registries, so values which are equal but loaded from different files keep their own keys
+            Map<T, Identifier> values = new IdentityHashMap<>();
             keys.forEach((key, value) -> values.put(value, key));
             return new Snapshot<>(
                     Collections.unmodifiableMap(keys),

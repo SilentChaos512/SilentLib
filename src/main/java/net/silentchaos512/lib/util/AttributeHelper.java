@@ -1,6 +1,6 @@
 package net.silentchaos512.lib.util;
 
-import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -19,7 +19,7 @@ public final class AttributeHelper {
     private AttributeHelper() {throw new IllegalAccessError("Utility class");}
 
     public static void apply(LivingEntity entity, Attribute attribute, AttributeModifier modifier) {
-        AttributeInstance instance = entity.getAttribute(Holder.direct(attribute));
+        AttributeInstance instance = entity.getAttribute(BuiltInRegistries.ATTRIBUTE.wrapAsHolder(attribute));
         apply(instance, modifier);
     }
 
@@ -27,16 +27,19 @@ public final class AttributeHelper {
         if (attributeInstance == null) return;
         AttributeModifier currentMod = attributeInstance.getModifier(modifier.id());
 
-        if (currentMod != null && (!MathUtils.doublesEqual(currentMod.amount(), modifier.amount()) || currentMod.operation() != modifier.operation())) {
+        if (currentMod != null) {
+            if (MathUtils.doublesEqual(currentMod.amount(), modifier.amount()) && currentMod.operation() == modifier.operation()) {
+                // Already applied and unchanged
+                return;
+            }
             // Modifier changed, so it needs to be reapplied
             attributeInstance.removeModifier(currentMod.id());
-        } else {
-            attributeInstance.addPermanentModifier(modifier);
         }
+        attributeInstance.addPermanentModifier(modifier);
     }
 
     public static void remove(LivingEntity entity, Attribute attribute, Identifier id) {
-        AttributeInstance instance = entity.getAttribute(Holder.direct(attribute));
+        AttributeInstance instance = entity.getAttribute(BuiltInRegistries.ATTRIBUTE.wrapAsHolder(attribute));
         remove(instance, id);
     }
 

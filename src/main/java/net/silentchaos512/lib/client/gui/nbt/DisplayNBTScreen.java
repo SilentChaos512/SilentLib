@@ -52,7 +52,7 @@ public class DisplayNBTScreen extends Screen {
         this.displayList.extractRenderState(graphics);
         String titleStr = this.header.getString();
         int scaledWidth = minecraft.getWindow().getGuiScaledWidth();
-        TextRenderUtils.renderScaled(graphics, font, Component.literal(titleStr).getVisualOrderText(), (scaledWidth - font.width(titleStr)) / 2, 2, 1f, 0xFFFFFF, true);
+        TextRenderUtils.renderScaled(graphics, font, Component.literal(titleStr).getVisualOrderText(), (scaledWidth - font.width(titleStr)) / 2, 2, 1f, 0xFFFFFFFF, true);
         super.extractRenderState(graphics);
     }
 

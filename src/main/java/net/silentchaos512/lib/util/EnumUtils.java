@@ -104,7 +104,7 @@ public final class EnumUtils {
      */
     public static <E extends Enum<E>> E cycle(E current, boolean reverse) {
         int k = current.ordinal() + (reverse ? -1 : 1);
-        int valuesCount = current.getClass().getEnumConstants().length;
+        int valuesCount = current.getDeclaringClass().getEnumConstants().length;
         if (k < 0) {
             k = valuesCount - 1;
         } else if (k >= valuesCount) {

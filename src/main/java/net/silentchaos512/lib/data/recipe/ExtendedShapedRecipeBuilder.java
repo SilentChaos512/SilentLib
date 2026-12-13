@@ -181,7 +181,7 @@ public abstract class ExtendedShapedRecipeBuilder<R extends CraftingRecipe> impl
         }
 
         public Basic(HolderGetter<Item> items, RecipeCategory category, ItemLike result, int count, Factory<R> factory) {
-            this(items, category, result, convertConstructor(factory));
+            this(items, category, result, count, convertConstructor(factory));
         }
 
         private static <R extends CraftingRecipe> BiFunction<ResourceKey<Recipe<?>>, Basic<R>, R> convertConstructor(Factory<R> factory) {

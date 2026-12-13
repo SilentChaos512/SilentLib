@@ -23,7 +23,17 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.ShapedRecipePattern;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.monster.zombie.Zombie;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -40,6 +50,11 @@ import net.silentchaos512.lib.component.LootContainer;
 import net.silentchaos512.lib.crafting.ingredient.IngredientWithCount;
 import net.silentchaos512.lib.crafting.recipe.ExtendedShapedRecipe;
 import net.silentchaos512.lib.crafting.recipe.ExtendedShapelessRecipe;
+import net.silentchaos512.lib.util.Anchor;
+import net.silentchaos512.lib.util.AttributeHelper;
+import net.silentchaos512.lib.util.EnumUtils;
+import net.silentchaos512.lib.util.InventoryUtils;
+import net.silentchaos512.lib.util.WorldUtils;
 import net.silentchaos512.lib.world.placement.DimensionFilterPlacement;
 import org.slf4j.Logger;
 
@@ -82,6 +97,11 @@ public final class SilentLib {
             () -> SilentLib::recipeCodecTest
     );
 
+    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> UTILS_TEST = GAME_TEST_FUNCTIONS.register(
+            "utils",
+            () -> SilentLib::utilsTest
+    );
+
     private static final RecipeSerializer<TestShapelessRecipe> TEST_SHAPELESS_SERIALIZER = ExtendedShapelessRecipe.basicSerializer(TestShapelessRecipe::new);
     private static final RecipeSerializer<TestShapedRecipe> TEST_SHAPED_SERIALIZER = ExtendedShapedRecipe.basicSerializer(TestShapedRecipe::new);
 
@@ -110,6 +130,11 @@ public final class SilentLib {
         event.registerTest(
                 getId("recipe_codec"),
                 data -> new FunctionGameTestInstance(RECIPE_CODEC_TEST.key(), data),
+                testData
+        );
+        event.registerTest(
+                getId("utils"),
+                data -> new FunctionGameTestInstance(UTILS_TEST.key(), data),
                 testData
         );
     }
@@ -165,6 +190,39 @@ public final class SilentLib {
         ExtendedShapedRecipe.basicStreamCodec(TestShapedRecipe::new).encode(shapedBuffer, shaped);
         TestShapedRecipe networkShaped = ExtendedShapedRecipe.basicStreamCodec(TestShapedRecipe::new).decode(shapedBuffer);
         helper.assertTrue(networkShaped.getIngredients().getFirst().orElseThrow().test(new ItemStack(Items.DIAMOND)), "Shaped recipe network codec did not preserve ingredients");
+        helper.succeed();
+    }
+
+    private static void utilsTest(GameTestHelper helper) {
+        // EnumUtils.cycle must work for enum constants with bodies
+        helper.assertTrue(EnumUtils.cycle(Anchor.Horizontal.LEFT, false) == Anchor.Horizontal.CENTER, "EnumUtils.cycle did not move forward");
+        helper.assertTrue(EnumUtils.cycle(Anchor.Horizontal.LEFT, true) == Anchor.Horizontal.RIGHT, "EnumUtils.cycle did not wrap backward");
+
+        // The hotbar must line up with the backpack rows
+        List<Slot> slots = List.copyOf(InventoryUtils.createPlayerSlots(helper.makeMockPlayer(GameType.SURVIVAL).getInventory(), 30, 84));
+        helper.assertTrue(slots.getFirst().x == 30 && slots.get(27).x == 30, "Hotbar slots do not start at startX");
+
+        // The sphere lookup must return the block entities at each position, not the one at the center
+        BlockPos center = new BlockPos(1, 2, 1);
+        BlockPos chestPos = center.east();
+        helper.setBlock(center, Blocks.BARREL);
+        helper.setBlock(chestPos, Blocks.CHEST);
+        var chests = WorldUtils.getBlockEntitiesInSphere(ChestBlockEntity.class, helper.getLevel(), helper.absolutePos(center), 2);
+        helper.assertTrue(chests.size() == 1 && chests.containsKey(helper.absolutePos(chestPos)), "Sphere lookup did not find the chest at its own position");
+
+        // Changed modifiers must be reapplied, and unchanged ones must not throw
+        Zombie zombie = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(1, 3, 1));
+        Identifier modifierId = getId("utils_test");
+        Attribute armor = Attributes.ARMOR.value();
+        AttributeHelper.apply(zombie, armor, new AttributeModifier(modifierId, 2, AttributeModifier.Operation.ADD_VALUE));
+        AttributeHelper.apply(zombie, armor, new AttributeModifier(modifierId, 2, AttributeModifier.Operation.ADD_VALUE));
+        AttributeHelper.apply(zombie, armor, new AttributeModifier(modifierId, 4, AttributeModifier.Operation.ADD_VALUE));
+        var modifier = zombie.getAttribute(Attributes.ARMOR).getModifier(modifierId);
+        helper.assertTrue(modifier != null && modifier.amount() == 4, "AttributeHelper did not reapply the changed modifier");
+        AttributeHelper.remove(zombie, armor, modifierId);
+        helper.assertTrue(zombie.getAttribute(Attributes.ARMOR).getModifier(modifierId) == null, "AttributeHelper did not remove the modifier");
+        zombie.discard();
+
         helper.succeed();
     }
 

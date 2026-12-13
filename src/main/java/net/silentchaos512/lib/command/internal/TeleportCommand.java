@@ -36,9 +36,11 @@ public final class TeleportCommand {
         ServerLevel level = DimensionArgument.getDimension(context, "dimension");
 
         for (Entity entity : EntityArgument.getEntities(context, "entity")) {
-            if (entity instanceof Player)
-                TeleportUtils.teleport((Player) entity, level.dimension(), target.getX(), target.getY(), target.getZ(), null);
-            TeleportUtils.teleportEntity(entity, level, target.getX(), target.getY(), target.getZ(), null);
+            if (entity instanceof Player player) {
+                TeleportUtils.teleport(player, level.dimension(), target.getX(), target.getY(), target.getZ(), null);
+            } else {
+                TeleportUtils.teleportEntity(entity, level, target.getX(), target.getY(), target.getZ(), null);
+            }
         }
 
         return 1;

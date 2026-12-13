@@ -27,7 +27,6 @@ import net.neoforged.neoforge.client.event.RenderHudLayerEvent;
 import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 import net.neoforged.neoforge.common.NeoForge;
 import net.silentchaos512.lib.util.Anchor;
-import net.silentchaos512.lib.util.Color;
 
 import javax.annotation.Nonnegative;
 import javax.annotation.Nonnull;
@@ -149,7 +148,7 @@ public abstract class DebugRenderOverlay {
         int x = (int) (getAnchorPoint().getX(mainWindow.getGuiScaledWidth(), textWidth, getMarginSize()) / getTextScale());
         int y = (int) (getAnchorPoint().getY(mainWindow.getGuiScaledHeight(), textHeight, getMarginSize()) / getTextScale());
         for (String line : debugText) {
-            drawLine(event.getGuiGraphics(), font, line, x, y, Color.VALUE_WHITE);
+            drawLine(event.getGuiGraphics(), font, line, x, y, 0xFFFFFFFF);
             y += LINE_HEIGHT;
         }
 
