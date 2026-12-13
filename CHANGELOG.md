@@ -1,6 +1,6 @@
 # Changelog
 
-## [26.4-14.0.0] - Unreleased
+## [26.4-14.0.0] - 2026-12-13
 - Ported to Minecraft 26.4 and NeoForge 26.4
 ### Added
 - `DataResourceManager`, a reload listener which loads and decodes JSON files from a data pack folder (moved from
