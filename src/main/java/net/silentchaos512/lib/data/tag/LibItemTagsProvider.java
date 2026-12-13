@@ -14,8 +14,17 @@ import net.neoforged.neoforge.common.data.ItemTagsProvider;
 import java.util.concurrent.CompletableFuture;
 
 public abstract class LibItemTagsProvider extends ItemTagsProvider {
+    public LibItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
+        super(output, lookupProvider);
+    }
+
+    /**
+     * @deprecated NeoForge's {@link ItemTagsProvider} no longer takes a mod ID, so {@code modId} is ignored. Use
+     * {@link #LibItemTagsProvider(PackOutput, CompletableFuture)}.
+     */
+    @Deprecated(forRemoval = true)
     public LibItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, String modId) {
-        super(output, lookupProvider, modId);
+        this(output, lookupProvider);
     }
 
     protected static class BlockToItemConverter implements TagAppender<Block> {

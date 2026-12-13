@@ -10,6 +10,11 @@
 - `InventoryUtils.createPlayerSlots` now tags slots with `Slot.Section.INVENTORY` / `Slot.Section.HOTBAR`.
 - `SlotOutputOnly` defaults to `Slot.Section.RESULT`; a new constructor accepts a custom `Slot.Section`.
 - `DimensionFilterPlacement` implements the new `PlacementModifier#modifyXzDomain` (domain unchanged).
+- Requires NeoForge 26.4.0.25-beta or newer.
+- `DebugRenderOverlay` listens to NeoForge's renamed `RenderHudLayerEvent` (was `RenderGuiLayerEvent`).
+### Deprecated
+- `LibItemTagsProvider(PackOutput, CompletableFuture, String)`: NeoForge's item tag provider no longer takes a mod ID,
+  so `modId` is ignored. Use the new two-argument constructor.
 ### Fixed
 - `DisplayNBTScreen` entries are drawn at their row position instead of the mouse position.
 

@@ -23,8 +23,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.event.RenderHudLayerEvent;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 import net.neoforged.neoforge.common.NeoForge;
 import net.silentchaos512.lib.util.Anchor;
 import net.silentchaos512.lib.util.Color;
@@ -128,10 +128,10 @@ public abstract class DebugRenderOverlay {
         return startY;
     }
 
-    public void renderTick(RenderGuiLayerEvent.Post event) {
+    public void renderTick(RenderHudLayerEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
 
-        if (isHidden() || debugText.isEmpty() || mc.isPaused() || event.getName() != VanillaGuiLayers.CHAT)
+        if (isHidden() || debugText.isEmpty() || mc.isPaused() || !VanillaHudLayers.CHAT.equals(event.getName()))
             return;
 
         // Get text scale, sanity-check the value
